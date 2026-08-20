@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware Portfolio — Your Name</title>
+<meta name="description" content="Hardware engineering portfolio — projects, certifications, and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #140F0E;
+    --bg-alt: #191312;
+    --surface: #1C1514;
+    --border: #2C201E;
+    --border-strong: #422C29;
+    --ink: #EDE6E2;
+    --ink-2: #A8968F;
+    --ink-3: #6F615B;
+    --wine: #7C2029;
+    --wine-light: #B14049;
+    --wine-deep: #3D1116;
+    --radius: 2px;
+    --maxw: 1080px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{ font-family:'Fraunces', serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:var(--wine-light); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  ::selection{ background:var(--wine); color:#fff; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+  section{ padding:112px 0; }
+  section + section{ border-top:1px solid var(--border); }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.12em;
+    color:var(--wine-light);
+    text-transform:uppercase;
+    margin:0 0 16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(24px,3.2vw,32px);
+    margin:0 0 48px;
+    color:var(--ink);
+    padding-left:16px;
+    border-left:2px solid var(--wine);
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(20,15,14,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  header .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand{ font-family:'Fraunces', serif; font-weight:600; font-size:16px; color:var(--ink); }
+  nav ul{ list-style:none; display:flex; gap:32px; margin:0; padding:0; }
+  nav a{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.04em; color:var(--ink-2); text-transform:uppercase; }
+  nav a:hover{ color:var(--wine-light); text-decoration:none; }
+
+  /* hero */
+  .hero{ padding:200px 0 100px; }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(34px,5.6vw,58px);
+    line-height:1.14;
+    letter-spacing:-0.01em;
+    margin:0 0 24px;
+    color:var(--ink);
+    max-width:16ch;
+  }
+  h1 em{ font-style:italic; color:var(--wine-light); }
+  .hero p.lede{ font-size:16.5px; color:var(--ink-2); max-width:52ch; margin:0 0 36px; }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    padding:13px 24px;
+    border-radius:var(--radius);
+    display:inline-block;
+    border:1px solid var(--border-strong);
+    color:var(--ink);
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn:hover{ text-decoration:none; border-color:var(--wine-light); color:var(--wine-light); }
+  .btn.primary{ background:var(--wine); border-color:var(--wine); color:#fff; }
+  .btn.primary:hover{ background:var(--wine-light); border-color:var(--wine-light); color:#fff; }
+
+  .hero-stats{ display:flex; gap:48px; margin-top:72px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:28px; }
+  .hero-stats .num{ font-family:'Fraunces', serif; font-size:26px; font-weight:600; color:var(--wine-light); }
+  .hero-stats .label{ font-size:11.5px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.06em; font-family:'IBM Plex Mono', monospace; }
+
+  /* projects */
+  #projects{ background:var(--bg-alt); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1px; background:var(--border); }
+  .card{
+    background:var(--bg-alt);
+    padding:28px 26px 26px;
+    display:flex; flex-direction:column;
+    opacity:0; transform:translateY(10px);
+    transition:opacity .5s ease, transform .5s ease, background .2s ease;
+  }
+  .card.in-view{ opacity:1; transform:translateY(0); }
+  .card:hover{ background:var(--surface); }
+  .card .idx{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-3); margin-bottom:14px; }
+  .card h3{ font-family:'Fraunces', serif; font-size:18px; font-weight:600; margin:0 0 10px; color:var(--ink); }
+  .card p{ font-size:14px; color:var(--ink-2); margin:0 0 18px; flex:1; }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  .pill{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-2);
+    border:1px solid var(--border-strong); padding:3px 8px; border-radius:var(--radius);
+  }
+  .card .links{ display:flex; gap:18px; font-size:13px; font-family:'IBM Plex Mono', monospace; padding-top:16px; border-top:1px solid var(--border); }
+
+  /* certs */
+  #certs{ background:var(--bg); }
+  table.cert-table{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  table.cert-table thead th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:10.5px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3);
+    border-bottom:1px solid var(--border-strong); padding:0 14px 14px;
+  }
+  table.cert-table tbody td{ padding:18px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  table.cert-table tbody tr{ opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease; }
+  table.cert-table tbody tr.in-view{ opacity:1; transform:translateY(0); }
+  table.cert-table tbody tr:hover{ background:var(--bg-alt); }
+  .cert-name{ font-weight:600; color:var(--ink); }
+  .cert-issuer{ color:var(--ink-2); }
+  .cert-date{ font-family:'IBM Plex Mono', monospace; color:var(--ink-3); font-size:12.5px; white-space:nowrap; }
+
+  /* experience */
+  #experience{ background:var(--bg-alt); }
+  .exp-list{ display:flex; flex-direction:column; }
+  .exp-item{
+    display:grid; grid-template-columns:150px 1fr; gap:32px;
+    padding:30px 0; border-top:1px solid var(--border);
+    opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease;
+  }
+  .exp-item:first-child{ border-top:1px solid var(--border-strong); }
+  .exp-item.in-view{ opacity:1; transform:translateY(0); }
+  .exp-item .dates{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-3); padding-top:3px; }
+  .exp-item h3{ font-family:'Fraunces', serif; font-size:17px; font-weight:600; margin:0 0 4px; color:var(--ink); }
+  .exp-item .role{ font-size:13.5px; color:var(--wine-light); font-family:'IBM Plex Mono', monospace; margin-bottom:10px; display:block; }
+  .exp-item p{ font-size:14px; color:var(--ink-2); margin:0; max-width:66ch; }
+
+  footer{ background:var(--bg); padding:80px 0 44px; text-align:center; }
+  footer h2{ font-family:'Fraunces', serif; font-weight:600; font-size:28px; margin:0 0 14px; color:var(--ink); }
+  footer p{ color:var(--ink-2); margin:0 0 30px; }
+  .contact-row{ display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:52px; }
+  .contact-row a{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-2); }
+  .contact-row a:hover{ color:var(--wine-light); }
+  footer .fine{ font-size:11px; color:var(--ink-3); font-family:'IBM Plex Mono', monospace; border-top:1px solid var(--border); padding-top:24px; }
+
+  @media (max-width: 760px){
+    nav ul{ display:none; }
+    .hero{ padding:150px 0 64px; }
+    section{ padding:64px 0; }
+    .exp-item{ grid-template-columns:1fr; gap:6px; }
+    table.cert-table thead th:nth-child(4), table.cert-table tbody td:nth-child(4){ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Your Name</div>
+    <nav>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certs">Certifications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hardware engineer</div>
+    <h1>Prototypes, PCBs, and <em>everything</em> built along the way</h1>
+    <p class="lede">A working record of hardware projects, certifications, and roles — from schematic to bring-up to field-tested build.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">08</div><div class="label">Projects</div></div>
+      <div><div class="num">05</div><div class="label">Certifications</div></div>
+      <div><div class="num">03</div><div class="label">Years experience</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Selected work</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div class="idx">01</div>
+        <h3>Project name</h3>
+        <p>One or two sentences on what it does, why you built it, and the hardest part of getting it working.</p>
+        <div class="pill-row"><span class="pill">STM32</span><span class="pill">KiCad</span><span class="pill">4-layer PCB</span></div>
+        <div class="links"><a href="#">Repo →</a><a href="#">Write-up →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="idx">02</div>
+        <h3>Project name</h3>
+        <p>One or two sentences on what it does, why you built it, and the hardest part of getting it working.</p>
+        <div class="pill-row"><span class="pill">ESP32</span><span class="pill">3D-printed enclosure</span></div>
+        <div class="links"><a href="#">Repo →</a><a href="#">Write-up →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="idx">03</div>
+        <h3>Project name</h3>
+        <p>One or two sentences on what it does, why you built it, and the hardest part of getting it working.</p>
+        <div class="pill-row"><span class="pill">Analog front-end</span><span class="pill">Altium</span></div>
+        <div class="links"><a href="#">Repo →</a><a href="#">Write-up →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="idx">04</div>
+        <h3>Project name</h3>
+        <p>One or two sentences on what it does, why you built it, and the hardest part of getting it working.</p>
+        <div class="pill-row"><span class="pill">FPGA</span><span class="pill">Verilog</span></div>
+        <div class="links"><a href="#">Repo →</a><a href="#">Write-up →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="idx">05</div>
+        <h3>Project name</h3>
+        <p>One or two sentences on what it does, why you built it, and the hardest part of getting it working.</p>
+        <div class="pill-row"><span class="pill">Power electronics</span><span class="pill">Thermal design</span></div>
+        <div class="links"><a href="#">Repo →</a><a href="#">Write-up →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="idx">06</div>
+        <h3>Project name</h3>
+        <p>One or two sentences on what it does, why you built it, and the hardest part of getting it working.</p>
+        <div class="pill-row"><span class="pill">Sensor fusion</span><span class="pill">Embedded C</span></div>
+        <div class="links"><a href="#">Repo →</a><a href="#">Write-up →</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <table class="cert-table">
+      <thead>
+        <tr><th style="width:44%;">Certification</th><th>Issuer</th><th style="width:90px;">Date</th><th style="width:100px;">Credential</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cert-name">Certification name</td><td class="cert-issuer">Issuing body</td><td class="cert-date">2024</td><td><a href="#">View →</a></td></tr>
+        <tr><td class="cert-name">Certification name</td><td class="cert-issuer">Issuing body</td><td class="cert-date">2023</td><td><a href="#">View →</a></td></tr>
+        <tr><td class="cert-name">Certification name</td><td class="cert-issuer">Issuing body</td><td class="cert-date">2023</td><td><a href="#">View →</a></td></tr>
+        <tr><td class="cert-name">Certification name</td><td class="cert-issuer">Issuing body</td><td class="cert-date">2022</td><td><a href="#">View →</a></td></tr>
+        <tr><td class="cert-name">Certification name</td><td class="cert-issuer">Issuing body</td><td class="cert-date">2021</td><td><a href="#">View →</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Career</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="dates">2023 — Present</div>
+        <div>
+          <h3>Job title</h3>
+          <span class="role">Company name</span>
+          <p>What you owned, what you shipped, and the impact — one or two sentences, written the way you'd say it to another engineer.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="dates">2021 — 2023</div>
+        <div>
+          <h3>Job title</h3>
+          <span class="role">Company name</span>
+          <p>What you owned, what you shipped, and the impact — one or two sentences, written the way you'd say it to another engineer.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="dates">2019 — 2021</div>
+        <div>
+          <h3>Job title</h3>
+          <span class="role">Company name</span>
+          <p>What you owned, what you shipped, and the impact — one or two sentences, written the way you'd say it to another engineer.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk hardware</h2>
+    <p>Open to new roles and collaborations — reach out any of the ways below.</p>
+    <div class="contact-row">
+      <a href="mailto:you@example.com">you@example.com</a>
+      <a href="#">GitHub →</a>
+      <a href="#">LinkedIn →</a>
+      <a href="#">Resume (PDF) →</a>
+    </div>
+    <div class="fine">Your Name · Updated 2026</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.card, .exp-item, table.cert-table tbody tr').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
